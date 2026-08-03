@@ -3,87 +3,367 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ziad Dev | Unity Asset Store Publisher</title>
+    <title>Ziad Dev | Unity Publisher Portfolio</title>
     <style>
         body {
-            background-color: #121212;
+            background-color: #0b0b0b;
             color: #ffffff;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
             margin: 0;
-            padding: 0;
+            padding: 40px 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            text-align: center;
         }
         .container {
-            max-width: 800px;
-            padding: 20px;
+            max-width: 1000px;
+            width: 100%;
         }
-        h1 {
-            font-size: 3.5rem;
-            margin-bottom: 5px;
-            letter-spacing: 2px;
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 20px;
         }
-        h2 {
-            font-size: 2.5rem;
-            color: transparent;
-            -webkit-text-stroke: 1px #ff6600;
-            margin-top: 0;
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #ffffff;
+        }
+        .logo span {
+            color: #ff4500;
+        }
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
             text-transform: uppercase;
         }
-        p {
-            font-size: 1.2rem;
-            color: #aaaaaa;
-            max-width: 600px;
-            margin: 20px auto;
-            line-height: 1.6;
+
+        /* قسم المقدمة الرئيسية */
+        .hero {
+            margin-bottom: 40px;
         }
-        .btn {
-            display: inline-block;
-            background-color: #ff6600;
-            color: #ffffff;
+        .hero h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            font-weight: bold;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            color: transparent;
+            -webkit-text-stroke: 1px #555;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+        }
+        .hero p {
+            color: #888;
+            font-size: 1.1rem;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .view-assets-btn {
+            background: #ff4500;
+            color: white;
             text-decoration: none;
-            padding: 12px 30px;
-            border-radius: 25px;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* تأثير الشريط البرمجي المتحرك (Ticker Marquee) الظاهر في صورتك */
+        .ticker-wrap {
+            width: 100%;
+            background-color: #111111;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+            overflow: hidden;
+            padding: 15px 0;
+            margin: 40px 0;
+        }
+        .ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
             font-weight: bold;
             text-transform: uppercase;
-            font-size: 0.9rem;
+            letter-spacing: 2px;
+            color: #888;
+            padding: 0 20px;
+        }
+        .ticker-item span {
+            color: #ff4500;
+            margin-right: 15px;
+            font-size: 1.1rem;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .section-title {
+            color: #ff4500;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+        
+        /* قسم المهارات */
+        .grid-skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .card-skill {
+            background: #111111;
+            border: 1px solid #222222;
+            padding: 40px;
+            border-radius: 8px;
+            position: relative;
+        }
+        .number {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            line-height: 1;
+        }
+        h3 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .card-skill p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            background: #1a1a1a;
+            color: #888;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* قسم الإحصائيات والأصول */
+        .assets-section {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .main-intro h2 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .stats-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            justify-content: center;
+            border-left: 1px solid #222;
+            padding-left: 40px;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-num {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ff4500;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            text-transform: uppercase;
             letter-spacing: 1px;
-            transition: background 0.3s;
-            margin-top: 15px;
+            margin-top: 2px;
         }
-        .btn:hover {
-            background-color: #e05500;
+
+        /* بطاقات الأصول */
+        .assets-display-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+            margin-bottom: 40px;
         }
-        .footer {
-            margin-top: 50px;
+        .asset-card {
+            background: #111111;
+            border: 1px solid #222222;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .asset-image-placeholder {
+            background: linear-gradient(135deg, #181818, #252525);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-weight: bold;
+            font-size: 2.5rem;
+            border-bottom: 1px solid #222;
+        }
+        .asset-info {
+            padding: 25px;
+        }
+        .asset-type {
+            color: #ff4500;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        .asset-info h4 {
+            margin: 0 0 10px 0;
+            font-size: 1.3rem;
+        }
+        .asset-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* قسم عن المطور والدعم والتواصل */
+        .about-support-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 40px;
+            border-top: 1px solid #1a1a1a;
+            padding-top: 50px;
+        }
+        .about-text h2 {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-top: 0;
+        }
+        .about-text p {
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+        .github-box {
+            background: #111111;
+            border: 1px solid #222222;
+            padding: 25px;
+            border-radius: 6px;
+            margin-top: 30px;
+        }
+        .github-box h4 {
+            margin-top: 0;
+            color: #ff4500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .github-link-text {
+            word-break: break-all;
             font-size: 0.9rem;
-            color: #555555;
+            color: #ff4500;
+            margin-bottom: 20px;
+            display: block;
         }
-        .footer a {
-            color: #ff6600;
-            text-decoration: none;
+        .github-features {
+            font-size: 0.85rem;
+            color: #888;
+            line-height: 1.6;
         }
-    </style>
-</head>
-<body>
+        .github-features strong {
+            color: #fff;
+        }
 
-    <div class="container">
-        <p style="color: #ff6600; font-weight: bold; letter-spacing: 1px;">— UNITY ASSET STORE PUBLISHER</p>
-        <h1>Ziad Dev</h1>
-        <h2>Technical Artist</h2>
-        <p>I build production-ready 3D assets and Unity C# tools and scripts that ship on the Asset Store. Specialized in optimizing workflows and creating stylized environments.</p>
-        
-        <!-- استبدل الرابط أدناه برابط حسابك الحقيقي على جيت هاب لتستعرض أعمالك -->
-        <a href="https://github.com" target="_blank" class="btn">View GitHub Assets →</a>
-        
-        <div class="footer">
-            Support is available via GitHub or email.
-        </div>
-    </div>
+        /* نموذج الاتصال والدعم */
+        .contact-box h2 {
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+        .contact-info-simple {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        .form-group input, .form-group textarea {
+            background: #111111;
+            border: 1px solid #222222;
+            padding: 12px;
+            border-radius: 4px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 0.9rem;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #ff4500;
+            outline: none;
+        }
+        .submit-btn {
+            background: #ff4500;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background: #e03e00;
+        }
 
-</body>
-</html>
+        @media (max-width: 768px) {
+            .grid-skills, .assets-section, .assets-display-grid, .about-support-section, .form-row {
+                grid-template-columns: 1fr;
+            }
+            .stats-sidebar {
