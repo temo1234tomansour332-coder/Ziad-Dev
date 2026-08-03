@@ -43,7 +43,7 @@
             text-transform: uppercase;
         }
 
-        /* قسم المقدمة الرئيسية */
+        /* Hero Section */
         .hero {
             margin-bottom: 40px;
         }
@@ -76,7 +76,7 @@
             font-weight: bold;
         }
 
-        /* تأثير الشريط البرمجي المتحرك (Ticker Marquee) */
+        /* Ticker Marquee */
         .ticker-wrap {
             width: 100%;
             background-color: #111111;
@@ -120,7 +120,7 @@
             margin-bottom: 30px;
         }
         
-        /* قسم المهارات */
+        /* Skills Grid */
         .grid-skills {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -169,7 +169,7 @@
             font-weight: 600;
         }
 
-        /* قسم الإحصائيات والأصول */
+        /* Assets Section */
         .assets-section {
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
@@ -182,6 +182,11 @@
             margin-top: 0;
             margin-bottom: 20px;
             font-weight: bold;
+        }
+        .main-intro p {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.6;
         }
         .stats-sidebar {
             display: flex;
@@ -208,7 +213,7 @@
             margin-top: 2px;
         }
 
-        /* بطاقات الأصول */
+        /* Asset Cards */
         .assets-display-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -250,9 +255,10 @@
         .asset-info p {
             font-size: 0.85rem;
             color: #888;
+            margin: 0;
         }
 
-        /* قسم عن المطور والدعم والتواصل */
+        /* About & Support Section */
         .about-support-section {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -269,6 +275,7 @@
         .about-text p {
             font-size: 0.95rem;
             color: #aaa;
+            line-height: 1.6;
         }
         .github-box {
             background: #111111;
@@ -300,7 +307,7 @@
             color: #fff;
         }
 
-        /* نموذج الاتصال والدعم */
+        /* Contact Form */
         .contact-box h2 {
             font-size: 2.2rem;
             margin-top: 0;
@@ -364,7 +371,3 @@
 
         @media (max-width: 768px) {
             .grid-skills, .assets-section, .assets-display-grid, .about-support-section, .form-row {
-                grid-template-columns: 1fr;
-            }
-            .stats-sidebar {
-                border-left: none;
